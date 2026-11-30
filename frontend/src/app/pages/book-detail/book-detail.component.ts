@@ -12,7 +12,6 @@ import { Book, BookService } from '../../services/book.service';
     <main class="book-detail-page">
       <header class="detail-topbar">
         <a routerLink="/books" class="back-to-books"><span aria-hidden="true">←</span> Voltar ao acervo</a>
-        <a routerLink="/" class="detail-brand">BREADLE</a>
       </header>
 
       <p class="detail-state" *ngIf="loading" role="status">Carregando informações do livro...</p>

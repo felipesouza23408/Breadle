@@ -50,11 +50,15 @@ main.rankings-page .page-description {
 }
 
 main.dashboard .cards {
+  display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: .8rem;
+  gap: 1rem;
 }
 
 main.dashboard .card {
+  display: grid;
+  align-content: start;
+  gap: .35rem;
   min-width: 0;
   padding: 1.15rem;
   border: 1px solid var(--breadle-border);
@@ -96,12 +100,16 @@ main.dashboard .card.highlight strong {
 }
 
 main.dashboard .insight-banner {
+  display: grid;
   grid-template-columns: repeat(2, minmax(0,1fr));
-  gap: .8rem;
-  margin: .8rem 0 1.25rem;
+  gap: 1rem;
+  margin: 1rem 0 1.4rem;
 }
 
 main.dashboard .insight-block {
+  display: grid;
+  gap: .35rem;
+  padding: 1rem 1.15rem;
   border: 1px solid var(--breadle-border);
   border-radius: var(--breadle-radius-medium);
   color: var(--breadle-text);
@@ -120,8 +128,10 @@ main.dashboard .insight-block strong {
 }
 
 main.dashboard .quick-actions {
-  gap: .55rem;
-  margin: 1.1rem 0 1.4rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem;
+  margin: 1.2rem 0 1.5rem;
 }
 
 main.dashboard .action-button {
@@ -152,8 +162,22 @@ main.dashboard .action-button.secondary:hover {
 main.dashboard .panel-grid,
 main.dashboard .learning-panel,
 main.dashboard .content-grid {
-  gap: .85rem;
-  margin-bottom: .85rem;
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+main.dashboard .panel-grid,
+main.dashboard .learning-panel {
+  grid-template-columns: repeat(2, minmax(0,1fr));
+}
+
+main.dashboard .panel-grid > .full-width {
+  grid-column: 1 / -1;
+}
+
+main.dashboard .content-grid {
+  grid-template-columns: minmax(0,1fr);
 }
 
 main.dashboard .panel,
@@ -166,9 +190,55 @@ main.dashboard .activity-card {
 }
 
 main.dashboard .panel h2 {
-  margin-top: 0;
+  margin: 0 0 .8rem;
   color: #fff;
   font: 700 1.2rem var(--breadle-font-display);
+}
+
+main.dashboard .panel form {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  align-items: end;
+  gap: .6rem;
+  margin-top: .85rem;
+}
+
+main.dashboard .panel form label {
+  display: grid;
+  grid-column: 1 / -1;
+  gap: .35rem;
+  color: var(--breadle-text-secondary);
+  font-size: .84rem;
+}
+
+main.dashboard .panel form input {
+  min-width: 0;
+  min-height: 2.8rem;
+  border: 1px solid var(--breadle-border-strong);
+  border-radius: var(--breadle-radius-small);
+  padding: .7rem .8rem;
+  color: var(--breadle-text);
+  background: #222225;
+  font: inherit;
+}
+
+main.dashboard .notification-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .8rem;
+}
+
+main.dashboard .mission-list,
+main.dashboard .achievement-list,
+main.dashboard .ranking-list,
+main.dashboard .notification-list,
+main.dashboard .activity-list {
+  display: grid;
+  gap: .6rem;
+  margin: .8rem 0 0;
+  padding: 0;
+  list-style: none;
 }
 
 main.dashboard .mission-list li,
@@ -182,8 +252,85 @@ main.dashboard .education-summary > div {
   background: #242427;
 }
 
+main.dashboard .activity-list {
+  margin-bottom: 0;
+}
+
 main.dashboard .mission-list li {
+  display: grid;
+  gap: .4rem;
   padding: .75rem;
+}
+
+main.dashboard .mission-top,
+main.dashboard .mission-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .6rem;
+}
+
+main.dashboard .achievement-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: .65rem;
+  padding: .75rem;
+}
+
+main.dashboard .achievement-list li > div {
+  display: grid;
+  gap: .2rem;
+}
+
+main.dashboard .ranking-list li {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0,1fr) auto;
+  align-items: center;
+  gap: .65rem;
+  padding: .65rem .75rem;
+}
+
+main.dashboard .notification-list li {
+  display: grid;
+  gap: .3rem;
+  padding: .8rem;
+}
+
+main.dashboard .education-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,12rem),1fr));
+  gap: .65rem;
+  margin-top: .8rem;
+}
+
+main.dashboard .education-summary > div {
+  display: grid;
+  gap: .3rem;
+  padding: .75rem;
+}
+
+main.dashboard .activity-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: .55rem;
+  line-height: 1.5;
+}
+
+main.dashboard .bar-group {
+  display: grid;
+  gap: .9rem;
+}
+
+main.dashboard .bar-row {
+  display: grid;
+  gap: .4rem;
+}
+
+main.dashboard .bar-row label {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .35rem .8rem;
 }
 
 main.dashboard .mission-top span,
@@ -202,7 +349,7 @@ main.dashboard .bar {
 }
 
 main.dashboard .bar span {
-  background: linear-gradient(90deg,var(--breadle-gold),#c6a9ff);
+  background: linear-gradient(90deg,var(--breadle-gold),#e2b800);
 }
 
 main.dashboard .notification-list strong,
@@ -213,10 +360,6 @@ main.dashboard .activity-list li,
 main.dashboard .bar-row label,
 main.dashboard .ranking-points {
   color: var(--breadle-text);
-}
-
-main.dashboard .notification-list li {
-  padding: .75rem;
 }
 
 main.dashboard .mark-read-button {
@@ -282,13 +425,17 @@ main.missions-page .sync-status {
 }
 
 main.missions-page .summary-grid {
+  display: grid;
   grid-template-columns: repeat(2,minmax(0,1fr));
-  gap: .8rem;
-  margin-bottom: .85rem;
+  gap: 1rem;
+  margin-bottom: 1rem;
 }
 
 main.missions-page .summary-card,
 main.missions-page .summary-card.alt {
+  display: grid;
+  align-content: center;
+  gap: .35rem;
   min-height: 8.5rem;
   border: 1px solid rgba(255,217,0,.2);
   border-radius: var(--breadle-radius-medium);
@@ -330,7 +477,9 @@ main.missions-page .controls-panel {
 }
 
 main.missions-page .filters {
-  gap: .3rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
 }
 
 main.missions-page .filter-button {
@@ -353,10 +502,14 @@ main.missions-page .filter-button.active {
 }
 
 main.missions-page .mission-list {
-  gap: .65rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,18rem),1fr));
+  gap: .9rem;
 }
 
 main.missions-page .mission-card {
+  display: grid;
+  gap: .55rem;
   padding: 1rem;
   border: 1px solid var(--breadle-border);
   border-radius: var(--breadle-radius-medium);
@@ -375,7 +528,10 @@ main.missions-page .mission-card.done {
 }
 
 main.missions-page .mission-header {
+  display: flex;
   align-items: flex-start;
+  justify-content: space-between;
+  gap: .8rem;
 }
 
 main.missions-page .mission-header h2 {
@@ -415,7 +571,7 @@ main.missions-page .bar {
 }
 
 main.missions-page .bar span {
-  background: linear-gradient(90deg,var(--breadle-gold),#c6a9ff);
+  background: linear-gradient(90deg,var(--breadle-gold),#e2b800);
 }
 
 main.missions-page .mission-card.done .bar span {
@@ -423,6 +579,9 @@ main.missions-page .mission-card.done .bar span {
 }
 
 main.missions-page .meta-row {
+  display: flex;
+  justify-content: space-between;
+  gap: .8rem;
   margin-top: .55rem;
   color: var(--breadle-text-muted);
   font-size: .78rem;
@@ -461,13 +620,17 @@ main.rankings-page {
 }
 
 main.rankings-page .top-summary {
+  display: grid;
   grid-template-columns: repeat(2,minmax(0,1fr));
-  gap: .8rem;
-  margin-bottom: .85rem;
+  gap: 1rem;
+  margin-bottom: 1rem;
 }
 
 main.rankings-page .summary-card,
 main.rankings-page .summary-card.alt {
+  display: grid;
+  align-content: center;
+  gap: .35rem;
   min-height: 8rem;
   padding: 1.1rem 1.2rem;
   border: 1px solid rgba(255,217,0,.22);
@@ -510,8 +673,12 @@ main.rankings-page h3 {
 }
 
 main.rankings-page .insight-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
   min-height: 7rem;
-  border-color: rgba(220,208,255,.2);
+  border-color: rgba(255,217,0,.2);
   background: linear-gradient(120deg,#211f28,#241d35);
 }
 
@@ -544,6 +711,10 @@ main.rankings-page .score-badge {
 }
 
 main.rankings-page .panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .8rem;
   margin-bottom: .85rem;
 }
 
@@ -562,14 +733,23 @@ main.rankings-page .tag {
 }
 
 main.rankings-page .ranking-list {
-  gap: .5rem;
+  display: grid;
+  gap: .6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 main.rankings-page .rank-item {
+  display: grid;
+  width: 100%;
   min-height: 4.25rem;
   grid-template-columns: 2.7rem minmax(0,1fr) auto;
   gap: .75rem;
   padding: .65rem .75rem;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
   border: 1px solid var(--breadle-border);
   border-radius: var(--breadle-radius-small);
   color: var(--breadle-text);
@@ -603,9 +783,9 @@ main.rankings-page .ranking-list li:nth-child(1) .position {
 }
 
 main.rankings-page .ranking-list li:nth-child(2) .position {
-  border-color: rgba(220,208,255,.35);
+  border-color: rgba(255,217,0,.35);
   color: var(--breadle-lilac);
-  background: rgba(220,208,255,.12);
+  background: rgba(255,217,0,.12);
 }
 
 main.rankings-page .ranking-list li:nth-child(3) .position {
@@ -639,6 +819,13 @@ main.rankings-page .detail-panel {
   padding: .9rem 1rem;
 }
 
+main.rankings-page .detail-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .8rem;
+}
+
 main.rankings-page .detail-header h3 {
   margin: .35rem 0 0;
   color: #fff;
@@ -653,10 +840,19 @@ main.rankings-page .position-badge {
 }
 
 main.rankings-page .detail-list {
+  display: grid;
   grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: .6rem;
+  margin: .85rem 0 0;
+  padding: 0;
+  list-style: none;
 }
 
 main.rankings-page .detail-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: .8rem;
+  padding: .7rem .75rem;
   border: 1px solid var(--breadle-border);
   color: var(--breadle-text);
   background: #222225;
@@ -749,6 +945,9 @@ main.rankings-page .filter-button.active {
   main.dashboard .notification-header {
     align-items: flex-start;
     flex-direction: column;
+  }
+  main.dashboard .panel form {
+    grid-template-columns: minmax(0,1fr);
   }
   main.missions-page .page-header,
   main.missions-page .error-state {

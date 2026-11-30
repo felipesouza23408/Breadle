@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
@@ -16,9 +16,55 @@ interface BookCollection {
   imports: [CommonModule, FormsModule, RouterLink],
   template: `
     <main class="books-page">
+      <section class="catalog-feature" *ngIf="selectedBook as featured">
+        <div class="catalog-copy">
+          <span class="feature-author">{{ featured.autor }}</span>
+          <h1>{{ featured.titulo }}</h1>
+          <div class="feature-facts">
+            <span>{{ featured.tipo }}</span>
+            <span *ngIf="featured.totalPaginas">{{ featured.totalPaginas | number }} páginas</span>
+          </div>
+          <p>{{ featured.sinopse || 'Descubra esta obra disponível no acervo do Breadle.' }}</p>
+          <a [routerLink]="['/books', featured.id]" class="feature-details">Ver detalhes</a>
+        </div>
+        <div class="catalog-art" [ngClass]="coverClass(featured)">
+          <img *ngIf="featured.capaUrl" class="art-backdrop" [src]="featured.capaUrl" alt="" />
+          <div class="art-overlay" aria-hidden="true"></div>
+          <div class="featured-cover">
+            <img *ngIf="featured.capaUrl" [src]="featured.capaUrl" [alt]="'Capa de ' + featured.titulo" />
+            <div *ngIf="!featured.capaUrl" class="cover-art" aria-hidden="true">
+              <span>{{ featured.tipo }}</span><strong>{{ featured.titulo }}</strong><small>{{ featured.autor }}</small>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="catalog-carousel" *ngIf="books.length" aria-label="Destaques do acervo">
+        <button type="button" class="carousel-arrow previous" aria-label="Livros anteriores" (click)="scrollBooks(-1)">‹</button>
+        <div #bookTrack class="carousel-track">
+          <button
+            type="button"
+            class="carousel-book"
+            *ngFor="let book of books; trackBy: trackBook"
+            [class.selected]="selectedBook?.id === book.id"
+            [attr.aria-pressed]="selectedBook?.id === book.id"
+            [attr.aria-label]="'Destacar ' + book.titulo"
+            (click)="selectedBook = book"
+          >
+            <span class="carousel-cover" [ngClass]="coverClass(book)">
+              <img *ngIf="book.capaUrl" [src]="book.capaUrl" [alt]="'Capa de ' + book.titulo" loading="lazy" />
+              <span *ngIf="!book.capaUrl" class="cover-art" aria-hidden="true">
+                <strong>{{ book.titulo }}</strong>
+              </span>
+            </span>
+          </button>
+        </div>
+        <button type="button" class="carousel-arrow next" aria-label="Próximos livros" (click)="scrollBooks(1)">›</button>
+      </section>
+
       <section class="books-intro">
         <span class="books-eyebrow">Biblioteca Breadle</span>
-        <h1>Um acervo para descobrir</h1>
+        <h2>Um acervo para descobrir</h2>
         <p>Encontre sua próxima leitura, conheça novos autores e acompanhe suas descobertas no seu ritmo.</p>
       </section>
 
@@ -154,6 +200,7 @@ interface BookCollection {
   `,
 })
 export class BooksComponent implements OnInit {
+  @ViewChild('bookTrack') private bookTrack?: ElementRef<HTMLElement>;
   books: Book[] = [];
   query = '';
   selectedBook: Book | null = null;
@@ -246,6 +293,11 @@ export class BooksComponent implements OnInit {
     this.selectedType = 'TODOS';
     this.sortBy = 'title';
     this.loadBooks();
+  }
+
+  scrollBooks(direction: -1 | 1): void {
+    const track = this.bookTrack?.nativeElement;
+    track?.scrollBy({ left: direction * track.clientWidth * 0.8, behavior: 'smooth' });
   }
 
   coverClass(book: Book): string {

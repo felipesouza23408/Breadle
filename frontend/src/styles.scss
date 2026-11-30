@@ -8,8 +8,8 @@
 
 :root {
   --breadle-night: #050506;
-  --breadle-midnight: #11121b;
-  --breadle-ink: #f3f0f8;
+  --breadle-midnight: #111;
+  --breadle-ink: #f5f5f5;
   --breadle-gold: #ffd900;
   --breadle-gold-soft: #ffe86a;
   --breadle-olive: #3a5a45;
@@ -22,16 +22,16 @@
   --breadle-border-strong: rgba(255, 255, 255, .28);
   --breadle-surface: #1f1f1f;
   --breadle-surface-raised: #2a2a2a;
-  --breadle-muted: #b8b8bf;
-  --breadle-text: #f5f3f7;
-  --breadle-text-secondary: #d0cdd4;
-  --breadle-text-muted: #b8b5bd;
+  --breadle-muted: #aaa;
+  --breadle-text: #f5f5f5;
+  --breadle-text-secondary: #ccc;
+  --breadle-text-muted: #999;
   --breadle-background: #000;
-  --breadle-lilac: #dcd0ff;
-  --breadle-purple: #542aa8;
-  --breadle-deep-blue: #542aa8;
+  --breadle-lilac: #ffd900;
+  --breadle-purple: #292929;
+  --breadle-deep-blue: #111;
   --breadle-font-body: 'Segoe UI', 'Segoe UI Emoji', sans-serif;
-  --breadle-font-display: Georgia, 'Times New Roman', serif;
+  --breadle-font-display: 'Segoe UI', 'Segoe UI Emoji', sans-serif;
   --breadle-space-1: .25rem;
   --breadle-space-2: .5rem;
   --breadle-space-3: .75rem;
@@ -47,6 +47,7 @@
   --breadle-z-drawer: 50;
   --breadle-z-popover: 60;
   --breadle-z-bottom-nav: 40;
+  --breadle-header-height: 5.625rem;
   --breadle-motion-fast: 140ms ease;
   --breadle-motion-normal: 220ms ease;
 }
@@ -55,8 +56,8 @@ html, body {
   margin: 0;
   min-height: 100%;
   font-family: 'Segoe UI', 'Segoe UI Emoji', sans-serif;
-  background: #08080b;
-  color: #f3f0f8;
+  background: #000;
+  color: #fff;
 }
 
 body {
@@ -95,9 +96,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   background: var(--breadle-gold);
 }
 
-h1, h2, h3, h4, .brand, .brand-mark {
-  font-family: var(--breadle-font-display);
-}
+h1, h2, h3, h4, .brand, .brand-mark { font-family: var(--breadle-font-display); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -108,9 +107,15 @@ h1, h2, h3, h4, .brand, .brand-mark {
   }
 }
 
+@media (max-width: 760px) {
+  :root {
+    --breadle-header-height: 6.25rem;
+  }
+}
+
 main.dashboard, main.groups-page, main.teacher-page {
   color: var(--breadle-ink);
-  background: radial-gradient(ellipse at 95% 0%, rgba(37, 46, 224, .2), transparent 28rem), var(--breadle-night);
+  background: var(--breadle-night);
 }
 
 main.dashboard h1, main.dashboard h2, main.groups-page h1, main.groups-page h2,

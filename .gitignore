@@ -5,4 +5,6 @@
 backend/java.args
 backend/javac.args
 /backend/local-secrets.properties
+application-local.properties
+backend/storage/books/*.epub
 docs/_todos_docs_utf8.txt

@@ -30,7 +30,7 @@ import { AuthService } from '../../services/auth.service';
   `,
   styles: [`
     :host { display: block; }
-    .reset-shell { min-height: 100vh; display: grid; place-items: center; padding: 2rem 1rem; background: radial-gradient(ellipse at 82% 18%,rgba(84,42,168,.28),transparent 34rem),radial-gradient(ellipse at 12% 100%,rgba(255,217,0,.07),transparent 28rem),#000; }
+    .reset-shell { min-height: calc(100vh - var(--breadle-header-height) - 13rem); display: grid; place-items: center; padding: 2rem 1rem; background: linear-gradient(110deg,#000 30%,#1717a8 100%); }
     .reset-card { width: min(460px,100%); padding: 2rem clamp(1.25rem,5vw,2.5rem); border: 1px solid rgba(255,255,255,.12); border-radius: 1.2rem; background: #1f1f1f; box-shadow: 0 24px 70px rgba(0,0,0,.48); }
     .back-link,.login-link { color: var(--breadle-text-secondary); font-weight: 700; text-decoration: none; }
     .back-link:hover,.login-link:hover { color: var(--breadle-gold); }
