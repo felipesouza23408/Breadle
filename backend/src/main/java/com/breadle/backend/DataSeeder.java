@@ -10,12 +10,14 @@ import com.breadle.backend.repository.UsuarioRepository;
 import com.breadle.backend.service.content.BookPaginationService;
 import com.breadle.backend.service.content.EpubMetadata;
 import com.breadle.backend.service.content.EpubReaderService;
+import org.springframework.core.io.ClassPathResource;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
 import java.io.IOException;
+import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -26,6 +28,51 @@ import java.util.stream.Stream;
 
 @Component
 public class DataSeeder implements CommandLineRunner {
+
+    private static final List<CuratedBookAsset> CURATED_BOOKS = List.of(
+        new CuratedBookAsset("pride-and-prejudice.epub", "LITERATURA",
+            "/assets/books/covers/pride-and-prejudice.jpg",
+            "https://standardebooks.org/ebooks/jane-austen/pride-and-prejudice"),
+        new CuratedBookAsset("sherlock-holmes.epub", "AVENTURA",
+            "/assets/books/covers/sherlock-holmes.jpg",
+            "https://standardebooks.org/ebooks/arthur-conan-doyle/the-adventures-of-sherlock-holmes"),
+        new CuratedBookAsset("alice-in-wonderland.epub", "INFANTOJUVENIL",
+            "/assets/books/covers/alice-in-wonderland.jpg",
+            "https://standardebooks.org/ebooks/lewis-carroll/alices-adventures-in-wonderland/john-tenniel"),
+        new CuratedBookAsset("wizard-of-oz.epub", "INFANTOJUVENIL",
+            "/assets/books/covers/wizard-of-oz.jpg",
+            "https://standardebooks.org/ebooks/l-frank-baum/the-wonderful-wizard-of-oz"),
+        new CuratedBookAsset("secret-garden.epub", "INFANTOJUVENIL",
+            "/assets/books/covers/secret-garden.jpg",
+            "https://standardebooks.org/ebooks/frances-hodgson-burnett/the-secret-garden"),
+        new CuratedBookAsset("little-women.epub", "INFANTOJUVENIL",
+            "/assets/books/covers/little-women.jpg",
+            "https://standardebooks.org/ebooks/louisa-may-alcott/little-women"),
+        new CuratedBookAsset("time-machine.epub", "AVENTURA",
+            "/assets/books/covers/time-machine.jpg",
+            "https://standardebooks.org/ebooks/h-g-wells/the-time-machine"),
+        new CuratedBookAsset("dorian-gray.epub", "LITERATURA",
+            "/assets/books/covers/dorian-gray.jpg",
+            "https://standardebooks.org/ebooks/oscar-wilde/the-picture-of-dorian-gray"),
+        new CuratedBookAsset("call-of-the-wild.epub", "AVENTURA",
+            "/assets/books/covers/call-of-the-wild.jpg",
+            "https://standardebooks.org/ebooks/jack-london/the-call-of-the-wild"),
+        new CuratedBookAsset("treasure-island.epub", "AVENTURA",
+            "/assets/books/covers/treasure-island.jpg",
+            "https://standardebooks.org/ebooks/robert-louis-stevenson/treasure-island")
+    );
+
+    private static final List<ExistingBookCover> EXISTING_BOOK_COVERS = List.of(
+        new ExistingBookCover("Dracula_by_Bram_Stoker.3.epub", "/assets/books/covers/dracula.jpg"),
+        new ExistingBookCover(
+            "Frankenstein;_or,_the_modern_prometheus_by_Mary_Wollstonecraft_Shelley.3.epub",
+            "/assets/books/covers/frankenstein.jpg"
+        ),
+        new ExistingBookCover(
+            "Romeo_and_Juliet_by_William_Shakespeare.3.epub",
+            "/assets/books/covers/romeo-and-juliet.jpg"
+        )
+    );
 
     private final LivroRepository livroRepository;
     private final UsuarioRepository usuarioRepository;
@@ -130,6 +177,7 @@ public class DataSeeder implements CommandLineRunner {
         try {
             Path booksDir = storageRoot.resolve("books");
             Files.createDirectories(booksDir);
+            copyBundledBooks(booksDir);
 
             List<Path> epubFiles = new java.util.ArrayList<>();
             epubFiles.addAll(listEpubFiles(downloads));
@@ -140,6 +188,20 @@ public class DataSeeder implements CommandLineRunner {
             }
         } catch (IOException e) {
             throw new IllegalStateException("Não foi possível importar ou atualizar os EPUBs do acervo.", e);
+        }
+    }
+
+    private void copyBundledBooks(Path booksDir) throws IOException {
+        for (CuratedBookAsset book : CURATED_BOOKS) {
+            Path destination = booksDir.resolve(book.fileName()).normalize();
+            if (!destination.startsWith(booksDir) || Files.exists(destination)) {
+                continue;
+            }
+
+            ClassPathResource resource = new ClassPathResource("public-domain-books/" + book.fileName());
+            try (InputStream inputStream = resource.getInputStream()) {
+                Files.copy(inputStream, destination);
+            }
         }
     }
 
@@ -190,6 +252,18 @@ public class DataSeeder implements CommandLineRunner {
         }
         livro.setTotalPaginas(totalPages);
         livro.setArquivoUrl(relativePath);
+        CURATED_BOOKS.stream()
+            .filter(book -> book.fileName().equalsIgnoreCase(fileName))
+            .findFirst()
+            .ifPresent(book -> {
+                livro.setTipo(book.type());
+                livro.setCapaUrl(book.coverUrl());
+                livro.setFonteOrigem(book.sourceUrl());
+            });
+        EXISTING_BOOK_COVERS.stream()
+            .filter(book -> book.fileName().equalsIgnoreCase(fileName))
+            .findFirst()
+            .ifPresent(book -> livro.setCapaUrl(book.coverUrl()));
         livro.setAtivo(true);
         livroRepository.save(livro);
     }
@@ -222,5 +296,9 @@ public class DataSeeder implements CommandLineRunner {
             .replaceAll("\\s+", " ")
             .trim();
     }
+
+    private record CuratedBookAsset(String fileName, String type, String coverUrl, String sourceUrl) {}
+
+    private record ExistingBookCover(String fileName, String coverUrl) {}
 
 }

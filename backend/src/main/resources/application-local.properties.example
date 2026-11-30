@@ -1,0 +1,2 @@
+# Gere 48 bytes aleatórios e converta-os para Base64 antes de usar este arquivo.
+jwt.secret=COLE_AQUI_UM_SEGREDO_BASE64_DE_PELO_MENOS_32_BYTES

@@ -5,6 +5,7 @@ import io.documentnode.epub4j.domain.Author;
 import io.documentnode.epub4j.domain.Resource;
 import io.documentnode.epub4j.epub.EpubReader;
 import org.springframework.stereotype.Service;
+import org.springframework.web.util.HtmlUtils;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -35,7 +36,11 @@ public class EpubReaderService {
                 .filter(value -> value != null && !value.isBlank())
                 .findFirst()
                 .orElse(null);
-            return new EpubMetadata(book.getMetadata().getFirstTitle(), author, description);
+            return new EpubMetadata(
+                book.getMetadata().getFirstTitle(),
+                author,
+                description == null ? null : stripHtml(description)
+            );
         }
     }
 
@@ -124,6 +129,7 @@ public class EpubReaderService {
         cleaned = cleaned.replace("&gt;", ">");
         cleaned = cleaned.replace("&#39;", "'");
         cleaned = cleaned.replace("&quot;", "\"");
+        cleaned = HtmlUtils.htmlUnescape(cleaned);
         cleaned = Normalizer.normalize(cleaned, Normalizer.Form.NFC);
         cleaned = cleaned.replaceAll("[\\r\\n]+", "\n");
         cleaned = cleaned.replaceAll("\\s*\\n\\s*", "\n");

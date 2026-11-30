@@ -11,40 +11,16 @@ import { Book, BookService } from '../../services/book.service';
   template: `
     <main class="home-page">
       <section class="home-hero">
-        <div class="hero-copy">
-          <span class="home-eyebrow">Um livro de cada vez</span>
-          <h1>Faça da leitura um lugar para voltar.</h1>
-          <p>
-            Descubra obras, acompanhe seu progresso e encontre uma rotina de leitura que caiba no seu dia.
-            No Breadle, cada passo é seu.
-          </p>
-          <div class="hero-actions">
-            <a routerLink="/books" class="home-primary">Explorar livros <span aria-hidden="true">→</span></a>
-            <a routerLink="/login" class="home-secondary">Já tenho uma conta</a>
-          </div>
-          <ul class="home-benefits">
-            <li>Obras disponíveis sem custo</li>
-            <li>Progresso e metas acompanhados pelo sistema</li>
-            <li>Recursos de leitura e apoio à compreensão</li>
-          </ul>
-        </div>
-
-        <aside class="hero-note">
-          <span class="note-symbol" aria-hidden="true">✦</span>
-          <span class="note-label">Seu próximo capítulo</span>
-          <h2>Descubra uma história no seu ritmo.</h2>
-          <p>Escolha uma obra do acervo e continue de onde parou quando quiser.</p>
-          <a routerLink="/books">Ver o acervo <span aria-hidden="true">→</span></a>
-        </aside>
+        <span class="home-eyebrow">LEITURA, NO SEU RITMO</span>
+        <h1>Bem-vindo ao Breadle</h1>
+        <p>Uma plataforma criada para incentivar a leitura e facilitar o acesso aos livros.</p>
+        <a class="home-primary" routerLink="/books">Explorar livros</a>
       </section>
 
       <section class="home-books" aria-labelledby="featured-heading">
         <div class="home-section-heading">
-          <div>
-            <span class="home-eyebrow">Leituras disponíveis</span>
-            <h2 id="featured-heading">Encontre sua próxima leitura</h2>
-          </div>
-          <a routerLink="/books" class="all-books-link">Ver todos os livros <span aria-hidden="true">→</span></a>
+          <h2 id="featured-heading">Uma leitura para começar</h2>
+          <a routerLink="/books" class="all-books-link">Ver o acervo <span aria-hidden="true">→</span></a>
         </div>
 
         <p class="home-feedback" *ngIf="booksError" role="alert">
@@ -52,55 +28,51 @@ import { Book, BookService } from '../../services/book.service';
           <button type="button" (click)="loadFeaturedBooks()">Tentar novamente</button>
         </p>
 
-        <div class="featured-grid" *ngIf="!booksError && featuredBooks.length; else bookPlaceholder">
-          <a class="featured-book" *ngFor="let book of featuredBooks; trackBy: trackBook" [routerLink]="['/books', book.id]">
-            <div class="book-cover" [class.has-cover]="book.capaUrl">
-              <img *ngIf="book.capaUrl" [src]="book.capaUrl" [alt]="'Capa de ' + book.titulo" loading="lazy" />
-              <div *ngIf="!book.capaUrl" class="cover-placeholder" aria-hidden="true">
-                <span>{{ book.tipo }}</span><strong>{{ book.titulo }}</strong><small>{{ book.autor }}</small>
-              </div>
-            </div>
-            <div class="featured-book-info">
-              <span class="book-category">{{ book.tipo }}</span>
-              <h3>{{ book.titulo }}</h3>
-              <p>{{ book.autor }}</p>
-              <span class="book-meta">{{ book.totalPaginas | number }} páginas <span aria-hidden="true">·</span> {{ book.pontosConclusao | number }} pts ao concluir</span>
-            </div>
-          </a>
-        </div>
-
-        <ng-template #bookPlaceholder>
-          <div class="featured-grid skeleton-grid" *ngIf="loadingBooks" role="status" aria-label="Carregando livros">
-            <div class="book-skeleton" *ngFor="let slot of skeletonSlots">
-              <span></span><i></i><i></i>
+        <a
+          class="featured-book"
+          *ngIf="!booksError && featuredBooks[0] as book"
+          [routerLink]="['/books', book.id]"
+        >
+          <div class="book-cover">
+            <img *ngIf="book.capaUrl" [src]="book.capaUrl" [alt]="'Capa de ' + book.titulo" loading="lazy" />
+            <div *ngIf="!book.capaUrl" class="cover-placeholder" aria-hidden="true">
+              <span>{{ book.tipo }}</span><strong>{{ book.titulo }}</strong><small>{{ book.autor }}</small>
             </div>
           </div>
-          <p class="empty-books" *ngIf="!loadingBooks && !booksError && !featuredBooks.length">
-            Ainda não há obras disponíveis no acervo. Volte em breve para descobrir novas leituras.
-          </p>
-        </ng-template>
+          <div class="featured-book-info">
+            <span class="book-category">{{ book.tipo }}</span>
+            <h3>{{ book.titulo }}</h3>
+            <p>{{ book.autor }}</p>
+            <span class="book-meta">{{ book.totalPaginas | number }} páginas</span>
+          </div>
+          <span class="featured-action">Conhecer livro <span aria-hidden="true">→</span></span>
+        </a>
+
+        <div class="book-skeleton" *ngIf="loadingBooks" role="status" aria-label="Carregando livros">
+          <span></span><i></i><i></i>
+        </div>
+        <p class="empty-books" *ngIf="!loadingBooks && !booksError && !featuredBooks.length">
+          Ainda não há obras disponíveis no acervo. Volte em breve para descobrir novas leituras.
+        </p>
       </section>
 
       <section class="home-features" aria-labelledby="features-heading">
         <div class="home-section-heading">
-          <div><span class="home-eyebrow">Uma experiência completa</span><h2 id="features-heading">Leia com propósito e no seu tempo</h2></div>
+          <h2 id="features-heading">Acesso rápido</h2>
         </div>
         <div class="feature-grid">
-          <article class="feature-card">
+          <a class="feature-card" routerLink="/books">
             <span class="feature-icon" aria-hidden="true">▤</span>
-            <h3>Um acervo para descobrir</h3>
-            <p>Explore obras disponíveis para leitura e veja os detalhes antes de começar.</p>
-          </article>
-          <article class="feature-card">
-            <span class="feature-icon" aria-hidden="true">✦</span>
-            <h3>Progresso que acompanha você</h3>
-            <p>Seu avanço, suas metas e suas conquistas são registrados pelo Breadle.</p>
-          </article>
-          <article class="feature-card">
+            <span><strong>Livros</strong><small>Explore o catálogo</small></span>
+          </a>
+          <a class="feature-card" routerLink="/register">
             <span class="feature-icon" aria-hidden="true">◎</span>
-            <h3>Leitura em comunidade</h3>
-            <p>Participe de grupos de leitura e compartilhe a jornada com outras pessoas.</p>
-          </article>
+            <span><strong>Comunidade</strong><small>Acompanhe grupos de leitura</small></span>
+          </a>
+          <a class="feature-card" routerLink="/login">
+            <span class="feature-icon" aria-hidden="true">✦</span>
+            <span><strong>Metas</strong><small>Veja seu progresso de leitura</small></span>
+          </a>
         </div>
       </section>
     </main>
@@ -110,7 +82,6 @@ export class HomeComponent implements OnInit {
   featuredBooks: Book[] = [];
   loadingBooks = true;
   booksError = '';
-  readonly skeletonSlots = [0, 1, 2];
 
   constructor(
     private authService: AuthService,
@@ -143,9 +114,5 @@ export class HomeComponent implements OnInit {
         this.changeDetector.markForCheck();
       },
     });
-  }
-
-  trackBook(_index: number, book: Book): number {
-    return book.id;
   }
 }

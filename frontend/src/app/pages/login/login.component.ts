@@ -51,22 +51,21 @@ import { AuthService } from '../../services/auth.service';
     `
       :host { display: block; }
       .login-shell {
-        min-height: 100vh;
+        min-height: calc(100vh - var(--breadle-header-height) - 13rem);
         display: grid;
         place-items: center;
-        background:
-          radial-gradient(ellipse at 82% 18%, rgba(84, 42, 168, .28), transparent 34rem),
-          radial-gradient(ellipse at 12% 100%, rgba(255, 217, 0, .07), transparent 28rem),
-          #000;
+        background: linear-gradient(110deg, #000 30%, #1717a8 100%);
         padding: 2rem 1rem;
       }
       .login-card {
-        width: min(440px, 100%);
-        background: #1f1f1f;
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        border-radius: 1.2rem;
-        padding: 2rem clamp(1.25rem, 5vw, 2.5rem);
-        box-shadow: 0 24px 70px rgba(0,0,0,.48);
+        width: min(375px, 100%);
+        min-width: 0;
+        background: rgba(255, 255, 255, .22);
+        border: 1px solid rgba(255, 255, 255, .16);
+        border-radius: 2rem;
+        padding: 2rem clamp(1.4rem, 5vw, 3rem);
+        backdrop-filter: blur(7px);
+        box-shadow: 0 24px 70px rgba(0,0,0,.38);
       }
       .header {
         margin-bottom: 1.2rem;
@@ -103,32 +102,35 @@ import { AuthService } from '../../services/auth.service';
       form {
         display: grid;
         gap: 1rem;
+        min-width: 0;
       }
-      label { display: grid; gap: 0.45rem; font-weight: 600; color: var(--breadle-text-secondary); }
+      label { display: grid; min-width: 0; gap: 0.45rem; color: #fff; font-size: .82rem; font-weight: 600; }
       input {
-        min-height: 2.9rem;
+        width: 100%;
+        min-width: 0;
+        min-height: 2.75rem;
         padding: 0.75rem 1rem;
-        border-radius: var(--breadle-radius-small);
-        border: 1px solid rgba(255,255,255,.16);
+        border-radius: .2rem;
+        border: 0;
         font-size: 1rem;
-        color: var(--breadle-text);
-        background: #2a2a2a;
+        color: #fff;
+        background: rgba(255,255,255,.32);
       }
-      input::placeholder { color: var(--breadle-text-muted); }
+      input::placeholder { color: rgba(255,255,255,.72); }
       input:focus { outline: 2px solid var(--breadle-gold); outline-offset: 1px; }
       button {
         width: 100%;
         min-height: 2.9rem;
-        border: 1px solid transparent;
+        border: 1px solid rgba(255,255,255,.18);
         padding: 0.75rem 1rem;
         border-radius: 999px;
-        background: var(--breadle-gold);
-        color: #171406;
+        background: rgba(255,255,255,.32);
+        color: #fff;
         font-weight: 800;
         cursor: pointer;
         transition: background var(--breadle-motion-fast), transform var(--breadle-motion-fast);
       }
-      button:hover:not(:disabled) { background: #ffe84a; transform: translateY(-1px); }
+      button:hover:not(:disabled) { background: rgba(255,255,255,.48); transform: translateY(-1px); }
       button:disabled { opacity: .65; cursor: wait; }
       .footer-links {
         display: flex;
@@ -139,7 +141,7 @@ import { AuthService } from '../../services/auth.service';
       }
       .forgot-link {
         justify-self: end;
-        color: var(--breadle-lilac);
+        color: #fff;
         font-size: .9rem;
         font-weight: 700;
         text-decoration: underline;
@@ -154,9 +156,19 @@ import { AuthService } from '../../services/auth.service';
       .back-link:hover, .secondary-link:hover, .forgot-link:hover { color: var(--breadle-gold); }
       .hint {
         margin: 0;
-        color: var(--breadle-text-secondary);
+        color: #fff;
         font-weight: 700;
         line-height: 1.45;
+      }
+      @media (max-width: 480px) {
+        .login-shell { padding: 1.5rem 1rem; }
+        .login-card { border-radius: 1.5rem; }
+        .brand-mark { width: 3.6rem; height: 3rem; flex: 0 0 3.6rem; }
+        .page { width: 2.7rem; height: 1.7rem; border-width: 2px; }
+        .page-one { left: .35rem; top: .62rem; }
+        .page-two { left: .6rem; top: .43rem; }
+        .page-three { left: .85rem; top: .25rem; }
+        .brand-name { font-size: clamp(1.35rem, 6vw, 1.8rem); letter-spacing: .03em; white-space: nowrap; }
       }
     `,
   ],

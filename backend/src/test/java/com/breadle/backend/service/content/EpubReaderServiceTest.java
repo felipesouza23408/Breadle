@@ -5,6 +5,7 @@ import org.junit.jupiter.api.io.TempDir;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -51,6 +52,40 @@ class EpubReaderServiceTest {
         assertEquals("Sample EPUB", metadata.title());
         assertEquals("Test Author", metadata.author());
         assertEquals("Sample description", metadata.description());
+    }
+
+    @Test
+    void shouldReadEveryBundledPublicDomainBook() throws IOException {
+        List<String> fileNames = List.of(
+            "pride-and-prejudice.epub",
+            "sherlock-holmes.epub",
+            "alice-in-wonderland.epub",
+            "wizard-of-oz.epub",
+            "secret-garden.epub",
+            "little-women.epub",
+            "time-machine.epub",
+            "dorian-gray.epub",
+            "call-of-the-wild.epub",
+            "treasure-island.epub"
+        );
+        EpubReaderService service = new EpubReaderService();
+
+        for (String fileName : fileNames) {
+            Path epubPath = tempDir.resolve(fileName);
+            try (InputStream inputStream = getClass().getResourceAsStream("/public-domain-books/" + fileName)) {
+                assertNotNull(inputStream, "O EPUB precisa estar incluído: " + fileName);
+                Files.copy(inputStream, epubPath);
+            }
+
+            EpubMetadata metadata = service.extractMetadata(epubPath);
+            assertNotNull(metadata.title(), "O EPUB precisa informar o título: " + fileName);
+            assertFalse(metadata.title().isBlank(), "O título não pode estar vazio: " + fileName);
+            if (metadata.description() != null) {
+                assertFalse(metadata.description().matches("(?s).*<[^>]+>.*"),
+                    "A descrição não deve conter marcação HTML: " + fileName);
+            }
+            assertFalse(service.extractSections(epubPath).isEmpty(), "O EPUB precisa conter texto: " + fileName);
+        }
     }
 
     private void writeEpub(Path epubPath, String chapterName, String firstParagraph, String secondParagraph, String secondChapterName, String finalParagraph) throws IOException {

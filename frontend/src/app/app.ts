@@ -45,23 +45,22 @@ export class App implements OnDestroy {
   get primaryLinks(): NavigationLink[] {
     if (!this.isAuthenticated()) {
       return [
-        { path: '/', label: 'Início', glyph: '⌂', exact: true },
         { path: '/books', label: 'Livros', glyph: '▤' },
+        { path: '/login', label: 'Entrar', glyph: '↪' },
+        { path: '/register', label: 'Criar conta', glyph: '+' },
       ];
     }
 
     return [
-      { path: '/dashboard', label: 'Início', glyph: '⌂' },
       { path: '/books', label: 'Livros', glyph: '▤' },
-      { path: '/library', label: 'Minha biblioteca', glyph: '▥' },
-      { path: '/missions', label: 'Metas', glyph: '✦' },
+      { path: '/library', label: 'Livraria', glyph: '▥' },
+      { path: '/groups', label: 'Comunidade', glyph: '◎' },
     ];
   }
 
   get navigationLinks(): NavigationLink[] {
     if (!this.isAuthenticated()) {
       return [
-        { path: '/', label: 'Início', glyph: '⌂', exact: true },
         { path: '/books', label: 'Livros', glyph: '▤' },
         { path: '/login', label: 'Entrar', glyph: '↪' },
         { path: '/register', label: 'Criar conta', glyph: '+' },
@@ -69,14 +68,12 @@ export class App implements OnDestroy {
     }
 
     const links: NavigationLink[] = [
-      { path: '/dashboard', label: 'Visão geral', glyph: '⌂' },
-      { path: '/books', label: 'Livros e coleções', glyph: '▤' },
-      { path: '/library', label: 'Minha biblioteca', glyph: '▥' },
-      { path: '/missions', label: 'Metas e missões', glyph: '✦' },
-      { path: '/rankings', label: 'Ranking', glyph: '♜' },
-      { path: '/groups', label: 'Grupos de leitura', glyph: '◎' },
+      { path: '/groups', label: 'Turmas e grupos', glyph: '◎' },
+      { path: '/missions', label: 'Metas', glyph: '✦' },
       { path: '/chat', label: 'Chat', glyph: '◌' },
+      { path: '/rankings', label: 'Ranking', glyph: '♜' },
       { path: '/notifications', label: 'Notificações', glyph: '♧' },
+      { path: '/library', label: 'Minha livraria', glyph: '▥' },
     ];
 
     if (this.isEducator()) {
@@ -142,13 +139,6 @@ export class App implements OnDestroy {
 
   private updateShell(url: string): void {
     const path = url.split('?')[0];
-    this.showShell = ![
-      '/login',
-      '/register',
-      '/forgot-password',
-      '/reset-password',
-    ].some((route) => path === route || path.startsWith(`${route}/`))
-      && !path.startsWith('/books/')
-      && !path.startsWith('/authors/');
+    this.showShell = !/^\/books\/\d+\/read(?:\/|$)/.test(path);
   }
 }
